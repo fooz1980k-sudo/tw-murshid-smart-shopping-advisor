@@ -38,13 +38,13 @@ const m = () => window.salla ?? window.Salla, G = async () => {
     return typeof i == "string" && i.trim() ? i : e;
   }
   return e;
-}, k = (t, e = "") => {
+}, _ = (t, e = "") => {
   const r = Array.isArray(t) ? t[0] : t, i = typeof r == "object" && r ? r.value : r;
   return i == null || i === "" ? e : String(i);
 }, u = (t, e = 0) => {
   const r = Number(t);
   return t === "" || t == null || !Number.isFinite(r) ? e : r;
-}, _ = (t, e = !1) => t == null || t === "" ? e : t === !0 || t === "true" || t === 1 || t === "1", P = (t) => Array.isArray(t) ? t : [], q = (t) => h(t).split(/[,،\n]/).map((e) => e.trim()).filter(Boolean), $ = (t) => {
+}, y = (t, e = !1) => t == null || t === "" ? e : t === !0 || t === "true" || t === 1 || t === "1", P = (t) => Array.isArray(t) ? t : [], q = (t) => h(t).split(/[,،\n]/).map((e) => e.trim()).filter(Boolean), $ = (t) => {
   const e = typeof t == "object" && t ? t.amount : t, r = Number(e);
   return Number.isFinite(r) ? r : 0;
 }, nt = (t) => {
@@ -52,8 +52,8 @@ const m = () => window.salla ?? window.Salla, G = async () => {
   const e = typeof t == "number" ? t < 1e12 ? t * 1e3 : t : Date.parse(String(t).replace(" ", "T"));
   return Number.isFinite(e) && e > Date.now() ? e : null;
 };
-function R(t) {
-  var d, p, g, b, f, w, x, S, o;
+function j(t) {
+  var d, p, g, b, f, k, x, S, o;
   const e = $(t == null ? void 0 : t.sale_price), r = $((t == null ? void 0 : t.regular_price) ?? (t == null ? void 0 : t.price)), i = e && e < r ? e : $(t == null ? void 0 : t.price) || r, a = Math.max($(t == null ? void 0 : t.regular_price), $(t == null ? void 0 : t.price), i), n = (Array.isArray(t == null ? void 0 : t.images) ? t.images : []).map((v) => String((v == null ? void 0 : v.url) ?? v ?? "")).filter(Boolean), s = (t == null ? void 0 : t.sold_quantity) ?? (t == null ? void 0 : t.sold);
   return {
     id: Number(t == null ? void 0 : t.id),
@@ -70,7 +70,7 @@ function R(t) {
     available: (t == null ? void 0 : t.is_available) !== !1 && (t == null ? void 0 : t.status) !== "out" && !((t == null ? void 0 : t.quantity) === 0 && !(t != null && t.unlimited_quantity)),
     sold: s == null || s === "" || !Number.isFinite(Number(s)) ? null : Number(s),
     endsAt: nt((t == null ? void 0 : t.discount_ends) ?? (t == null ? void 0 : t.sale_end) ?? (t == null ? void 0 : t.discount_end)),
-    category: String(((f = t == null ? void 0 : t.category) == null ? void 0 : f.name) ?? ((x = (w = t == null ? void 0 : t.categories) == null ? void 0 : w[0]) == null ? void 0 : x.name) ?? ""),
+    category: String(((f = t == null ? void 0 : t.category) == null ? void 0 : f.name) ?? ((x = (k = t == null ? void 0 : t.categories) == null ? void 0 : k[0]) == null ? void 0 : x.name) ?? ""),
     brand: String(((S = t == null ? void 0 : t.brand) == null ? void 0 : S.name) ?? ""),
     promo: String(((o = t == null ? void 0 : t.promotion) == null ? void 0 : o.title) ?? (t == null ? void 0 : t.promotion_title) ?? "")
   };
@@ -83,7 +83,7 @@ async function st(t) {
   const r = e.getDetails ? e.getDetails.bind(e) : (n = (a = e.api) == null ? void 0 : a.getDetails) == null ? void 0 : n.bind(e.api);
   if (!r) return null;
   try {
-    const s = await r(t, ["images", "sold_quantity", "category"]), d = R((s == null ? void 0 : s.data) ?? s);
+    const s = await r(t, ["images", "sold_quantity", "category"]), d = j((s == null ? void 0 : s.data) ?? s);
     return d.name ? d : null;
   } catch {
     return null;
@@ -94,7 +94,7 @@ async function V(t) {
   const e = "ids:" + t.join(",");
   return C.has(e) || C.set(e, Promise.all(t.map(st)).then((r) => r.filter((i) => !!i))), C.get(e);
 }
-async function F(t, e = [], r = 12) {
+async function R(t, e = [], r = 12) {
   await G();
   const i = `src:${t}:${e.join(",")}:${r}`;
   return C.has(i) || C.set(i, (async () => {
@@ -105,7 +105,7 @@ async function F(t, e = [], r = 12) {
       const b = { source: t, per_page: r };
       e.length && (b.source_value = e);
       const f = await n(b);
-      return (Array.isArray(f == null ? void 0 : f.data) ? f.data : Array.isArray(f) ? f : ((g = f == null ? void 0 : f.data) == null ? void 0 : g.products) ?? []).map(R).filter((x) => x.name).slice(0, r);
+      return (Array.isArray(f == null ? void 0 : f.data) ? f.data : Array.isArray(f) ? f : ((g = f == null ? void 0 : f.data) == null ? void 0 : g.products) ?? []).map(j).filter((x) => x.name).slice(0, r);
     } catch {
       return [];
     }
@@ -114,15 +114,15 @@ async function F(t, e = [], r = 12) {
 async function ot(t, e = "best_selling", r = 12) {
   const i = Q(t);
   if (i.length) return { items: (await V(i)).slice(0, r), auto: !1 };
-  let a = await F(e, [], r);
-  return !a.length && e !== "latest" && (a = await F("latest", [], r)), { items: a, auto: !0 };
+  let a = await R(e, [], r);
+  return !a.length && e !== "latest" && (a = await R("latest", [], r)), { items: a, auto: !0 };
 }
 const lt = async (t) => {
   var e, r, i, a;
   await G();
   try {
     const n = await ((i = (r = (e = m()) == null ? void 0 : e.product) == null ? void 0 : r.search) == null ? void 0 : i.call(r, { query: t }));
-    return (Array.isArray(n == null ? void 0 : n.data) ? n.data : ((a = n == null ? void 0 : n.data) == null ? void 0 : a.products) ?? []).map(R).filter((d) => d.name);
+    return (Array.isArray(n == null ? void 0 : n.data) ? n.data : ((a = n == null ? void 0 : n.data) == null ? void 0 : a.products) ?? []).map(j).filter((d) => d.name);
   } catch {
     return [];
   }
@@ -157,35 +157,35 @@ const gt = (t, e) => {
     (a = (i = (r = m()) == null ? void 0 : r.event) == null ? void 0 : i.on) == null || a.call(i, t, e);
   } catch {
   }
-}, W = () => String(it("store.name") ?? ""), H = (t) => t.toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/ؤ/g, "و").replace(/ئ/g, "ي"), I = "tw_smart_mem_v1", Y = () => ({ first: Date.now(), last: 0, visits: 0, srcFirst: "", srcLast: "", seen: {}, carted: [], prices: [], tags: {}, answers: {}, avail: {}, dismissed: {} });
+}, W = () => String(it("store.name") ?? ""), H = (t) => t.toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/ؤ/g, "و").replace(/ئ/g, "ي"), D = "tw_smart_mem_v1", Y = () => ({ first: Date.now(), last: 0, visits: 0, srcFirst: "", srcLast: "", seen: {}, carted: [], prices: [], tags: {}, answers: {}, avail: {}, dismissed: {} });
 function Z() {
   try {
-    return { ...Y(), ...JSON.parse(localStorage.getItem(I) || "{}") };
+    return { ...Y(), ...JSON.parse(localStorage.getItem(D) || "{}") };
   } catch {
     return Y();
   }
 }
 function ut(t) {
   try {
-    localStorage.setItem(I, JSON.stringify(t));
+    localStorage.setItem(D, JSON.stringify(t));
   } catch {
   }
 }
-function j(t) {
+function F(t) {
   const e = Z();
   return t(e), ut(e), e;
 }
 function pt() {
   let t = !1;
   try {
-    t = !sessionStorage.getItem(I), sessionStorage.setItem(I, "1");
+    t = !sessionStorage.getItem(D), sessionStorage.setItem(D, "1");
   } catch {
   }
-  return t ? j((e) => {
+  return t ? F((e) => {
     e.visits += 1, e.last = Date.now();
   }) : Z();
 }
-const D = (t, e = 1) => j((r) => {
+const I = (t, e = 1) => F((r) => {
   r.seen[t.id] = (r.seen[t.id] || 0) + e, r.prices = [...r.prices.slice(-29), t.price], t.category && (r.tags[t.category] = (r.tags[t.category] || 0) + e);
 });
 let U = !1;
@@ -193,7 +193,7 @@ function ht() {
   U || (U = !0, gt("cart::item.added", (t) => {
     var r;
     const e = Number(((r = t == null ? void 0 : t.data) == null ? void 0 : r.product_id) ?? 0);
-    e && j((i) => {
+    e && F((i) => {
       i.carted.includes(e) || (i.carted = [...i.carted.slice(-40), e]);
     });
   }));
@@ -221,7 +221,7 @@ function yt(t) {
   const r = document.createElement("link");
   return r.rel = "stylesheet", r.href = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(e)}:wght@400;500;700;800&display=swap`, document.head.appendChild(r), e;
 }
-const wt = { narrow: "960px", normal: "1240px", wide: "1440px", full: "100%" }, $t = ["none", "0 6px 18px -12px #0003", "0 14px 34px -20px #0004", "0 22px 50px -26px #0005", "0 30px 70px -30px #0007", "0 40px 90px -30px #0009"], L = class L extends tt {
+const wt = { narrow: "960px", normal: "1240px", wide: "1440px", full: "100%" }, kt = ["none", "0 6px 18px -12px #0003", "0 14px 34px -20px #0004", "0 22px 50px -26px #0005", "0 30px 70px -30px #0007", "0 40px 90px -30px #0009"], L = class L extends tt {
   get c() {
     return this.config ?? {};
   }
@@ -242,39 +242,37 @@ const wt = { narrow: "960px", normal: "1240px", wide: "1440px", full: "100%" }, 
     var e;
     super.disconnectedCallback(), (e = this.io) == null || e.disconnect();
   }
-  /** Hidden by the merchant's schedule or device rule? */
+  /** Hidden by the merchant's device rule? */
   hiddenNow() {
-    const e = this.c, r = Date.now(), i = Date.parse(String(e.s_from || "")), a = Date.parse(String(e.s_to || ""));
-    if (Number.isFinite(i) && r < i || Number.isFinite(a) && r > a) return !0;
-    const n = ft();
-    return !!(_(e.s_hide_mobile) && n === "mobile" || _(e.s_hide_desktop) && n !== "mobile");
+    const e = this.c, r = ft();
+    return !!(y(e.s_hide_mobile) && r === "mobile" || y(e.s_hide_desktop) && r !== "mobile");
   }
   vars(e = "") {
     const r = this.c, i = [], a = (s, d) => {
       d !== "" && d != null && i.push(`${s}:${d}`);
     };
-    a("--a", r.s_accent || ""), a("--a2", r.s_accent2 || ""), a("--bgc", r.s_bg || ""), a("--fgc", r.s_text || ""), a("--cardc", r.s_card || ""), a("--r", `${u(r.s_radius, 22)}px`), a("--gap", `${u(r.s_gap, 18)}px`), a("--ts", `${u(r.s_title_size, 38)}px`), a("--fs", `${u(r.s_text_size, 16)}px`), a("--pt", `${u(r.s_pad_top, 56)}px`), a("--pb", `${u(r.s_pad_bottom, 56)}px`), a("--maxw", wt[k(r.s_width, "normal")] ?? "1240px"), a("--sh", $t[Math.max(0, Math.min(5, u(r.s_shadow, 2)))]), a("--ms", `${u(r.s_anim_ms, 700)}ms`), a("--ov", String(u(r.s_overlay, 45) / 100)), r.s_bg_image && a("--bgimg", `url("${String(r.s_bg_image)}")`);
-    const n = yt(k(r.s_font, "inherit"));
+    y(r.s_custom_colors) && (a("--a", r.s_accent || ""), a("--a2", r.s_accent2 || ""), a("--bgc", r.s_bg || ""), a("--fgc", r.s_text || ""), a("--cardc", r.s_card || "")), a("--r", `${u(r.s_radius, 22)}px`), a("--gap", `${u(r.s_gap, 18)}px`), a("--ts", `${u(r.s_title_size, 38)}px`), a("--fs", `${u(r.s_text_size, 16)}px`), a("--pt", `${u(r.s_pad_top, 56)}px`), a("--pb", `${u(r.s_pad_bottom, 56)}px`), a("--maxw", wt[_(r.s_width, "normal")] ?? "1240px"), a("--sh", kt[Math.max(0, Math.min(5, u(r.s_shadow, 2)))]), a("--ms", `${u(r.s_anim_ms, 700)}ms`), a("--ov", String(u(r.s_overlay, 45) / 100)), r.s_bg_image && a("--bgimg", `url("${String(r.s_bg_image)}")`);
+    const n = yt(_(r.s_font, "inherit"));
     return n && a("font-family", `'${n}', inherit`), i.join(";") + (e ? ";" + e : "");
   }
   cls() {
     const e = this.c;
     return [
       "sec",
-      `th-${k(e.s_theme, "auto")}`,
-      `al-${k(e.s_align, "start")}`,
-      `an-${k(e.s_anim, "rise")}`,
-      `pt-${k(e.s_pattern, "none")}`,
-      `bs-${k(e.s_btn_style, "pill")}`,
-      _(e.s_border) ? "bordered" : "",
-      _(e.s_stagger, !0) ? "stagger" : "",
+      `th-${_(e.s_theme, "auto")}`,
+      `al-${_(e.s_align, "start")}`,
+      `an-${_(e.s_anim, "rise")}`,
+      `pt-${_(e.s_pattern, "none")}`,
+      `bs-${_(e.s_btn_style, "pill")}`,
+      y(e.s_border) ? "bordered" : "",
+      y(e.s_stagger, !0) ? "stagger" : "",
       e.s_bg_image ? "has-img" : ""
     ].join(" ");
   }
   /** Section shell with the optional eyebrow, title and subtitle the merchant set (defaults are smart, in both languages). */
   shell(e, r = {}, i = "", a = "", n = !0) {
     if (this.hiddenNow()) return M;
-    const s = this.c, d = h(s.eyebrow, r.eyebrow ?? ""), p = h(s.title, r.title ?? ""), g = h(s.subtitle, r.sub ?? ""), b = n && _(s.s_show_head, !0) && (d || p || g);
+    const s = this.c, d = h(s.eyebrow, r.eyebrow ?? ""), p = h(s.title, r.title ?? ""), g = h(s.subtitle, r.sub ?? ""), b = n && y(s.s_show_head, !0) && (d || p || g);
     return c`<section class="${this.cls()} ${i}" style=${this.vars(a)} id=${String(s.s_anchor || "") || M}>
       <div class="wrap">${b ? c`<header class="head">${d ? c`<span class="eyebrow">${d}</span>` : ""}${p ? c`<h2 class="title">${p}</h2>` : ""}${g ? c`<p class="sub">${g}</p>` : ""}</header>` : ""}
       ${e}</div></section>`;
@@ -282,13 +280,13 @@ const wt = { narrow: "960px", normal: "1240px", wide: "1440px", full: "100%" }, 
   /** Setup hints for the merchant, shown only inside Salla's theme editor preview, never to shoppers. */
   hints(e) {
     const r = e.filter(Boolean);
-    return !r.length || !mt() || !_(this.c.s_hints, !0) ? "" : c`<aside class="hints" role="note"><b>💡 ${l("مساعد الإعداد (يظهر لك فقط)", "Setup assistant (only you see this)")}</b><ul>${r.map((i) => c`<li>${i}</li>`)}</ul></aside>`;
+    return !r.length || !mt() || !y(this.c.s_hints, !0) ? "" : c`<aside class="hints" role="note"><b>💡 ${l("مساعد الإعداد (يظهر لك فقط)", "Setup assistant (only you see this)")}</b><ul>${r.map((i) => c`<li>${i}</li>`)}</ul></aside>`;
   }
   card(e, r = {}) {
     var i;
     return c`<article class="pc ${e.available ? "" : "oos"}">
-      <a class="ph" href=${e.url} @click=${() => D(e)}><img src=${e.image} alt=${e.name} loading="lazy" />${(i = r.badges) != null && i.length ? c`<span class="badges">${r.badges}</span>` : ""}</a>
-      <div class="pb"><a class="pn" href=${e.url} @click=${() => D(e)}>${e.name}</a>
+      <a class="ph" href=${e.url} @click=${() => I(e)}><img src=${e.image} alt=${e.name} loading="lazy" />${(i = r.badges) != null && i.length ? c`<span class="badges">${r.badges}</span>` : ""}</a>
+      <div class="pb"><a class="pn" href=${e.url} @click=${() => I(e)}>${e.name}</a>
         <div class="pr"><b>${A(e.price)}</b>${e.regular > e.price ? c`<s>${A(e.regular)}</s>` : ""}</div>
         ${r.rating !== !1 && e.rating > 0 ? c`<div class="rt">★ ${e.rating.toFixed(1)}${e.ratingCount ? c` <small>(${e.ratingCount})</small>` : ""}</div>` : ""}
         ${r.extra ?? ""}
@@ -296,7 +294,7 @@ const wt = { narrow: "960px", normal: "1240px", wide: "1440px", full: "100%" }, 
       </div></article>`;
   }
   async add(e, r = 1, i) {
-    D(e, 3), await ct(e.id, r, i) ? dt(l("تمت الإضافة للسلة", "Added to cart")) : location.href = e.url;
+    I(e, 3), await ct(e.id, r, i) ? dt(l("تمت الإضافة للسلة", "Added to cart")) : location.href = e.url;
   }
 };
 L.base = K`
@@ -315,6 +313,8 @@ L.base = K`
   .th-glass .pc, .th-glass .panel { backdrop-filter: blur(14px); }
   .th-accent { --BG: var(--bgc, linear-gradient(135deg, var(--A), var(--A2))); --FG: var(--fgc, #fff); --CARD: var(--cardc, rgba(255,255,255,.12)); }
   .th-dark, .th-midnight, .th-accent { --LINE: rgba(255,255,255,.14); }
+  /* On dark themes a dark store colour disappears; lift it so icons, prices and buttons stay readable. */
+  .th-dark, .th-midnight { --A: color-mix(in srgb, var(--a, var(--color-primary, #b88a44)) 62%, #fff); } .th-dark .btn:not(.ghost), .th-midnight .btn:not(.ghost) { color: #111; } .th-dark .bdg:not(.alt):not(.ok):not(.warn):not(.soft), .th-midnight .bdg:not(.alt):not(.ok):not(.warn):not(.soft) { color: #111; }
   .pt-dots { background-image: radial-gradient(color-mix(in srgb, currentColor 12%, transparent) 1px, transparent 1.4px), var(--BG); background-size: 18px 18px, auto; }
   .pt-grid { background-image: linear-gradient(var(--LINE) 1px, transparent 1px), linear-gradient(90deg, var(--LINE) 1px, transparent 1px), var(--BG); background-size: 36px 36px, 36px 36px, auto; }
   .pt-arabesque { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 4l7 17 17 7-17 7-7 17-7-17-17-7 17-7z' fill='none' stroke='%23999' stroke-opacity='.18'/%3E%3C/svg%3E"), var(--BG); }
@@ -373,10 +373,10 @@ let N = L;
 xt([
   et({ type: Object })
 ], N.prototype, "config");
-var kt = Object.defineProperty, z = (t, e, r, i) => {
+var $t = Object.defineProperty, z = (t, e, r, i) => {
   for (var a = void 0, n = t.length - 1, s; n >= 0; n--)
     (s = t[n]) && (a = s(e, r, a) || a);
-  return a && kt(e, r, a), a;
+  return a && $t(e, r, a), a;
 };
 const _t = (t) => t.replace(/[٠-٩]/g, (e) => String("٠١٢٣٤٥٦٧٨٩".indexOf(e))), O = class O extends N {
   constructor() {
@@ -404,19 +404,19 @@ Tell me what you need, or a budget like "gift under 200"`)) }]);
       const o = p(await V(Q(g.products)));
       return { me: !1, text: h(g.reply), prods: o.slice(0, u(r.max_results, 6)), link: String(g.link || ""), linkText: h(g.link_text) };
     }
-    const w = [
+    const k = [
       [/(عرض|عروض|خصم|تخفيض|اوفر|deal|offer|sale|discount)/, "offers", "هذي المنتجات اللي عليها خصم الحين:", "These are on sale right now:"],
       [/(جديد|احدث|وصل|new|latest)/, "latest", "أحدث ما وصلنا:", "Our newest arrivals:"],
       [/(مبيع|طلب|مشهور|ترند|best|popular|trend)/, "best_selling", "الأكثر طلباً في المتجر:", "Most ordered in the store:"],
       [/(هديه|هدايا|اهدي|gift)/, "top-rated", "اقتراحات هدايا من الأعلى تقييماً:", "Gift ideas from our top rated:"],
       [/(تقييم|افضل|احسن|top|rated|best)/, "top-rated", "الأعلى تقييماً عند عملائنا:", "Top rated by our customers:"]
     ].find(([o]) => o.test(i));
-    if (w) {
-      const o = p(await F(w[1], [], 24));
-      if (o.length) return { me: !1, text: (s ? l(`ضمن ${A(s)}، `, `Within ${A(s)}, `) : "") + l(w[2], w[3]), prods: o.slice(0, u(r.max_results, 6)) };
+    if (k) {
+      const o = p(await R(k[1], [], 24));
+      if (o.length) return { me: !1, text: (s ? l(`ضمن ${A(s)}، `, `Within ${A(s)}, `) : "") + l(k[2], k[3]), prods: o.slice(0, u(r.max_results, 6)) };
     }
     const x = e.replace(/[0-9٠-٩]+/g, "").replace(/(تحت|اقل من|أقل من|فوق|ريال|ر\.س|بـ|ابي|أبي|ابغى|أبغى|ودي|عندكم|فيه|عطني|under|over|i want|do you have)/gi, " ").trim();
-    if (_(r.search_fallback, !0) && x.length > 1) {
+    if (y(r.search_fallback, !0) && x.length > 1) {
       const o = p(await lt(x));
       if (o.length) return { me: !1, text: l(`لقيت لك ${o.length} منتج يناسب «${x}»:`, `I found ${o.length} for "${x}":`), prods: o.slice(0, u(r.max_results, 6)) };
     }
@@ -440,18 +440,18 @@ Tell me what you need, or a budget like "gift under 200"`)) }]);
       <div class="log" aria-live="polite">${this.msgs.map((a) => {
       var n;
       return c`<div class="m ${a.me ? "me" : "bot"}">${a.text}
-        ${(n = a.prods) != null && n.length ? c`<div class="ps">${a.prods.map((s) => c`<a class="p" href=${s.url} @click=${() => D(s)}><img src=${s.image} alt="" loading="lazy" /><span>${s.name}</span><b>${A(s.price)}</b></a>`)}</div>` : ""}
+        ${(n = a.prods) != null && n.length ? c`<div class="ps">${a.prods.map((s) => c`<a class="p" href=${s.url} @click=${() => I(s)}><img src=${s.image} alt="" loading="lazy" /><span>${s.name}</span><b>${A(s.price)}</b></a>`)}</div>` : ""}
         ${a.link ? c`<a class="ml" href=${a.link} target="_blank" rel="noopener">${a.linkText || l("افتح", "Open")} ←</a>` : ""}</div>`;
     })}
         ${this.typing ? c`<div class="m bot"><span class="typing"><i></i><i></i><i></i></span></div>` : ""}</div>
-      ${_(e.show_suggestions, !0) ? c`<div class="sug">${i.slice(0, 8).map((a) => c`<button class="chip" @click=${() => this.send(a)}>${a}</button>`)}</div>` : ""}
+      ${y(e.show_suggestions, !0) ? c`<div class="sug">${i.slice(0, 8).map((a) => c`<button class="chip" @click=${() => this.send(a)}>${a}</button>`)}</div>` : ""}
       <form @submit=${(a) => {
       a.preventDefault(), this.send(this.input);
     }}><input .value=${this.input} @input=${(a) => this.input = a.target.value} placeholder=${h(e.placeholder, l("اكتب سؤالك… مثلاً: عطر تحت 300", "Ask… e.g. perfume under 300"))} /><button class="btn" type="submit">${l("إرسال", "Send")}</button></form>
     </div>`;
   }
   render() {
-    return k(this.c.mode, "inline") === "floating" ? this.hiddenNow() ? "" : c`<div class=${this.cls()} style=${this.vars()}>${this.open ? c`<div class="float">${this.ui()}</div>` : ""}<button class="fab" aria-label="chat" @click=${() => this.open = !this.open}>${this.open ? "×" : "💬"}</button></div>` : this.shell(this.ui(), { eyebrow: l("مساعد التسوق", "Shopping assistant"), title: l("اسألني عن أي شي في المتجر", "Ask me anything about the store") });
+    return _(this.c.mode, "inline") === "floating" ? this.hiddenNow() ? "" : c`<div class=${this.cls()} style=${this.vars()}>${this.open ? c`<div class="float">${this.ui()}</div>` : ""}<button class="fab" aria-label="chat" @click=${() => this.open = !this.open}>${this.open ? "×" : "💬"}</button></div>` : this.shell(this.ui(), { eyebrow: l("مساعد التسوق", "Shopping assistant"), title: l("اسألني عن أي شي في المتجر", "Ask me anything about the store") });
   }
 };
 O.styles = [N.base, K`
@@ -477,23 +477,23 @@ O.styles = [N.base, K`
     .fab { position: fixed; z-index: 70; bottom: 20px; inset-inline-end: 20px; width: 62px; height: 62px; border-radius: 50%; border: 0; background: var(--A); color: #fff; font-size: 28px; cursor: pointer; box-shadow: 0 18px 40px -14px var(--A); }
     .float { position: fixed; z-index: 70; bottom: 94px; inset-inline-end: 20px; width: min(400px, calc(100vw - 24px)); --ch: min(580px, 75vh); }
   `];
-let y = O;
+let w = O;
 z([
   B()
-], y.prototype, "msgs");
+], w.prototype, "msgs");
 z([
   B()
-], y.prototype, "typing");
+], w.prototype, "typing");
 z([
   B()
-], y.prototype, "open");
+], w.prototype, "open");
 z([
   B()
-], y.prototype, "input");
+], w.prototype, "input");
 z([
   rt(".log")
-], y.prototype, "log");
-typeof y < "u" && y.registerSallaComponent("salla-murshid-chat");
+], w.prototype, "log");
+typeof w < "u" && w.registerSallaComponent("salla-murshid-chat");
 export {
-  y as default
+  w as default
 };

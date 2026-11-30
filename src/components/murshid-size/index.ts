@@ -51,14 +51,14 @@ export default class MurshidSize extends Smart {
         ${bool(c.ask_fit, true) ? html`<div class="row"><label>${t('كيف تحب اللبسة؟', 'Preferred fit')}</label><div class="fits">${[['tight', t('ضيّقة', 'Fitted')], ['regular', t('عادية', 'Regular')], ['loose', t('واسعة', 'Loose')]].map(([k, l]) => html`<button class="chip ${this.fit === k ? 'on' : ''}" @click=${() => { this.fit = k; this.done = false; }}>${l}</button>`)}</div></div>` : ''}
         <button class="btn" @click=${save}>${t('احسب مقاسي', 'Find my size')}</button>
         ${bool(c.show_table, true) ? html`<table><tr><th>${t('المقاس', 'Size')}</th><th>${t('الطول', 'Height')}</th><th>${t('الوزن', 'Weight')}</th>${rows.some((x) => x.length) ? html`<th>${L(c.length_label, t('الطول المناسب', 'Length'))}</th>` : ''}</tr>
-          ${rows.map((x, k) => html`<tr class=${this.done && k === r.i ? 'on' : ''}><td>${x.size}</td><td>${x.hMin}–${x.hMax}</td><td>${x.wMin}–${x.wMax}</td>${rows.some((y) => y.length) ? html`<td>${x.length}</td>` : ''}</tr>`)}</table>` : ''}
+          ${rows.map((x, k) => html`<tr class=${k === r.i ? 'on' : ''}><td>${x.size}</td><td><bdi dir="ltr">${x.hMin}–${x.hMax}</bdi></td><td><bdi dir="ltr">${x.wMin}–${x.wMax}</bdi></td>${rows.some((y) => y.length) ? html`<td>${x.length}</td>` : ''}</tr>`)}</table>` : ''}
       </div>
-      <div class="panel res">${this.done ? html`<span class="muted">${t('مقاسك المقترح', 'Your size')}</span><div class="big">${r.row.size}</div>
+      <div class="panel res">${r ? html`<span class="muted">${this.done ? t('مقاسك المقترح', 'Your size') : t('مقاسك المتوقع · يتحدّث مع المؤشرات', 'Estimated size · updates live')}</span><div class="big">${r.row.size}</div>
           ${r.row.length ? html`<div class="len">${L(c.length_label, t('الطول المناسب', 'Length'))}: ${r.row.length}</div>` : ''}
           ${bool(c.show_confidence, true) ? html`<div class="conf">${t('دقة الترشيح', 'Confidence')} <span class="bar"><i style=${`width:${r.conf}%`}></i></span> ${r.conf}%</div>` : ''}
           ${r.edge ? html`<p class="note">${t('أنت على حدود مقاسين؛ لو تحب الراحة خذ الأكبر.', 'You are between two sizes; size up for comfort.')}</p>` : ''}
           ${r.row.note ? html`<p class="note">${r.row.note}</p>` : ''}${L(c.footer) ? html`<p class="note">${L(c.footer)}</p>` : ''}
-          ${c.link ? html`<a class="btn" href=${String(c.link)}>${L(c.button, t('تسوّق مقاسك', 'Shop your size'))}</a>` : ''}`
+          <a class="btn" href=${String(c.link || '/')}>${L(c.button, t('تسوّق مقاسك', 'Shop your size'))}</a>`
         : html`<div class="fig">📏</div><p class="note">${t('حرّك المؤشرات واضغط «احسب مقاسي»', 'Move the sliders and tap «Find my size»')}</p>`}</div></div>`}`,
       { eyebrow: t('مستشار المقاس', 'Size advisor'), title: t('مقاسك الصح من أول مرة', 'Your right size, first time') });
   }

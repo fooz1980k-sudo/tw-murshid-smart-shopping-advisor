@@ -1,4 +1,4 @@
-import { LitElement as X, nothing as B, html as l, css as P } from "lit";
+import { LitElement as X, nothing as F, html as l, css as P } from "lit";
 import { property as Q, state as A } from "lit/decorators.js";
 const m = () => window.salla ?? window.Salla, E = async () => {
   var t, e;
@@ -14,13 +14,13 @@ const m = () => window.salla ?? window.Salla, E = async () => {
   } catch {
   }
   return (document.documentElement.lang || "ar").slice(0, 2);
-}, V = () => T() === "en", g = (t, e) => V() ? e : t, f = (t, e = "") => {
+}, V = () => T() === "en", g = (t, e) => V() ? e : t, b = (t, e = "") => {
   if (t == null) return e;
   if (typeof t == "string") {
     const r = t.trim();
     if (r.startsWith("{") && r.endsWith("}"))
       try {
-        return f(JSON.parse(r), e);
+        return b(JSON.parse(r), e);
       } catch {
       }
     return r || e;
@@ -34,10 +34,10 @@ const m = () => window.salla ?? window.Salla, E = async () => {
 }, w = (t, e = "") => {
   const r = Array.isArray(t) ? t[0] : t, n = typeof r == "object" && r ? r.value : r;
   return n == null || n === "" ? e : String(n);
-}, h = (t, e = 0) => {
+}, f = (t, e = 0) => {
   const r = Number(t);
   return t === "" || t == null || !Number.isFinite(r) ? e : r;
-}, b = (t, e = !1) => t == null || t === "" ? e : t === !0 || t === "true" || t === 1 || t === "1", Z = (t) => Array.isArray(t) ? t : [], y = (t) => {
+}, h = (t, e = !1) => t == null || t === "" ? e : t === !0 || t === "true" || t === 1 || t === "1", Z = (t) => Array.isArray(t) ? t : [], y = (t) => {
   const e = typeof t == "object" && t ? t.amount : t, r = Number(e);
   return Number.isFinite(r) ? r : 0;
 }, tt = (t) => {
@@ -46,7 +46,7 @@ const m = () => window.salla ?? window.Salla, E = async () => {
   return Number.isFinite(e) && e > Date.now() ? e : null;
 };
 function W(t) {
-  var d, u, p, x, i, c, $, R, F;
+  var d, u, p, x, i, c, $, R, B;
   const e = y(t == null ? void 0 : t.sale_price), r = y((t == null ? void 0 : t.regular_price) ?? (t == null ? void 0 : t.price)), n = e && e < r ? e : y(t == null ? void 0 : t.price) || r, a = Math.max(y(t == null ? void 0 : t.regular_price), y(t == null ? void 0 : t.price), n), o = (Array.isArray(t == null ? void 0 : t.images) ? t.images : []).map((S) => String((S == null ? void 0 : S.url) ?? S ?? "")).filter(Boolean), s = (t == null ? void 0 : t.sold_quantity) ?? (t == null ? void 0 : t.sold);
   return {
     id: Number(t == null ? void 0 : t.id),
@@ -65,7 +65,7 @@ function W(t) {
     endsAt: tt((t == null ? void 0 : t.discount_ends) ?? (t == null ? void 0 : t.sale_end) ?? (t == null ? void 0 : t.discount_end)),
     category: String(((i = t == null ? void 0 : t.category) == null ? void 0 : i.name) ?? (($ = (c = t == null ? void 0 : t.categories) == null ? void 0 : c[0]) == null ? void 0 : $.name) ?? ""),
     brand: String(((R = t == null ? void 0 : t.brand) == null ? void 0 : R.name) ?? ""),
-    promo: String(((F = t == null ? void 0 : t.promotion) == null ? void 0 : F.title) ?? (t == null ? void 0 : t.promotion_title) ?? "")
+    promo: String(((B = t == null ? void 0 : t.promotion) == null ? void 0 : B.title) ?? (t == null ? void 0 : t.promotion_title) ?? "")
   };
 }
 const Y = (t) => (Array.isArray(t) ? t : []).map((e) => Number(typeof e == "object" && e ? e.value : e)).filter((e) => Number.isFinite(e) && e > 0), k = /* @__PURE__ */ new Map();
@@ -155,7 +155,7 @@ function nt(t) {
   } catch {
   }
 }
-function D(t) {
+function j(t) {
   const e = K();
   return t(e), nt(e), e;
 }
@@ -165,13 +165,13 @@ function it() {
     t = !sessionStorage.getItem(z), sessionStorage.setItem(z, "1");
   } catch {
   }
-  return t ? D((e) => {
+  return t ? j((e) => {
     e.visits += 1, e.last = Date.now();
   }) : K();
 }
-const j = (t, e = 1) => D((r) => {
+const D = (t, e = 1) => j((r) => {
   r.seen[t.id] = (r.seen[t.id] || 0) + e, r.prices = [...r.prices.slice(-29), t.price], t.category && (r.tags[t.category] = (r.tags[t.category] || 0) + e);
-}), st = (t, e = 1) => t && D((r) => {
+}), st = (t, e = 1) => t && j((r) => {
   r.tags[t] = (r.tags[t] || 0) + e;
 });
 let M = !1;
@@ -179,7 +179,7 @@ function ot() {
   M || (M = !0, at("cart::item.added", (t) => {
     var r;
     const e = Number(((r = t == null ? void 0 : t.data) == null ? void 0 : r.product_id) ?? 0);
-    e && D((n) => {
+    e && j((n) => {
       n.carted.includes(e) || (n.carted = [...n.carted.slice(-40), e]);
     });
   }));
@@ -228,18 +228,16 @@ const ht = { narrow: "960px", normal: "1240px", wide: "1440px", full: "100%" }, 
     var e;
     super.disconnectedCallback(), (e = this.io) == null || e.disconnect();
   }
-  /** Hidden by the merchant's schedule or device rule? */
+  /** Hidden by the merchant's device rule? */
   hiddenNow() {
-    const e = this.c, r = Date.now(), n = Date.parse(String(e.s_from || "")), a = Date.parse(String(e.s_to || ""));
-    if (Number.isFinite(n) && r < n || Number.isFinite(a) && r > a) return !0;
-    const o = ct();
-    return !!(b(e.s_hide_mobile) && o === "mobile" || b(e.s_hide_desktop) && o !== "mobile");
+    const e = this.c, r = ct();
+    return !!(h(e.s_hide_mobile) && r === "mobile" || h(e.s_hide_desktop) && r !== "mobile");
   }
   vars(e = "") {
     const r = this.c, n = [], a = (s, d) => {
       d !== "" && d != null && n.push(`${s}:${d}`);
     };
-    a("--a", r.s_accent || ""), a("--a2", r.s_accent2 || ""), a("--bgc", r.s_bg || ""), a("--fgc", r.s_text || ""), a("--cardc", r.s_card || ""), a("--r", `${h(r.s_radius, 22)}px`), a("--gap", `${h(r.s_gap, 18)}px`), a("--ts", `${h(r.s_title_size, 38)}px`), a("--fs", `${h(r.s_text_size, 16)}px`), a("--pt", `${h(r.s_pad_top, 56)}px`), a("--pb", `${h(r.s_pad_bottom, 56)}px`), a("--maxw", ht[w(r.s_width, "normal")] ?? "1240px"), a("--sh", ft[Math.max(0, Math.min(5, h(r.s_shadow, 2)))]), a("--ms", `${h(r.s_anim_ms, 700)}ms`), a("--ov", String(h(r.s_overlay, 45) / 100)), r.s_bg_image && a("--bgimg", `url("${String(r.s_bg_image)}")`);
+    h(r.s_custom_colors) && (a("--a", r.s_accent || ""), a("--a2", r.s_accent2 || ""), a("--bgc", r.s_bg || ""), a("--fgc", r.s_text || ""), a("--cardc", r.s_card || "")), a("--r", `${f(r.s_radius, 22)}px`), a("--gap", `${f(r.s_gap, 18)}px`), a("--ts", `${f(r.s_title_size, 38)}px`), a("--fs", `${f(r.s_text_size, 16)}px`), a("--pt", `${f(r.s_pad_top, 56)}px`), a("--pb", `${f(r.s_pad_bottom, 56)}px`), a("--maxw", ht[w(r.s_width, "normal")] ?? "1240px"), a("--sh", ft[Math.max(0, Math.min(5, f(r.s_shadow, 2)))]), a("--ms", `${f(r.s_anim_ms, 700)}ms`), a("--ov", String(f(r.s_overlay, 45) / 100)), r.s_bg_image && a("--bgimg", `url("${String(r.s_bg_image)}")`);
     const o = pt(w(r.s_font, "inherit"));
     return o && a("font-family", `'${o}', inherit`), n.join(";") + (e ? ";" + e : "");
   }
@@ -252,29 +250,29 @@ const ht = { narrow: "960px", normal: "1240px", wide: "1440px", full: "100%" }, 
       `an-${w(e.s_anim, "rise")}`,
       `pt-${w(e.s_pattern, "none")}`,
       `bs-${w(e.s_btn_style, "pill")}`,
-      b(e.s_border) ? "bordered" : "",
-      b(e.s_stagger, !0) ? "stagger" : "",
+      h(e.s_border) ? "bordered" : "",
+      h(e.s_stagger, !0) ? "stagger" : "",
       e.s_bg_image ? "has-img" : ""
     ].join(" ");
   }
   /** Section shell with the optional eyebrow, title and subtitle the merchant set (defaults are smart, in both languages). */
   shell(e, r = {}, n = "", a = "", o = !0) {
-    if (this.hiddenNow()) return B;
-    const s = this.c, d = f(s.eyebrow, r.eyebrow ?? ""), u = f(s.title, r.title ?? ""), p = f(s.subtitle, r.sub ?? ""), x = o && b(s.s_show_head, !0) && (d || u || p);
-    return l`<section class="${this.cls()} ${n}" style=${this.vars(a)} id=${String(s.s_anchor || "") || B}>
+    if (this.hiddenNow()) return F;
+    const s = this.c, d = b(s.eyebrow, r.eyebrow ?? ""), u = b(s.title, r.title ?? ""), p = b(s.subtitle, r.sub ?? ""), x = o && h(s.s_show_head, !0) && (d || u || p);
+    return l`<section class="${this.cls()} ${n}" style=${this.vars(a)} id=${String(s.s_anchor || "") || F}>
       <div class="wrap">${x ? l`<header class="head">${d ? l`<span class="eyebrow">${d}</span>` : ""}${u ? l`<h2 class="title">${u}</h2>` : ""}${p ? l`<p class="sub">${p}</p>` : ""}</header>` : ""}
       ${e}</div></section>`;
   }
   /** Setup hints for the merchant, shown only inside Salla's theme editor preview, never to shoppers. */
   hints(e) {
     const r = e.filter(Boolean);
-    return !r.length || !lt() || !b(this.c.s_hints, !0) ? "" : l`<aside class="hints" role="note"><b>💡 ${g("مساعد الإعداد (يظهر لك فقط)", "Setup assistant (only you see this)")}</b><ul>${r.map((n) => l`<li>${n}</li>`)}</ul></aside>`;
+    return !r.length || !lt() || !h(this.c.s_hints, !0) ? "" : l`<aside class="hints" role="note"><b>💡 ${g("مساعد الإعداد (يظهر لك فقط)", "Setup assistant (only you see this)")}</b><ul>${r.map((n) => l`<li>${n}</li>`)}</ul></aside>`;
   }
   card(e, r = {}) {
     var n;
     return l`<article class="pc ${e.available ? "" : "oos"}">
-      <a class="ph" href=${e.url} @click=${() => j(e)}><img src=${e.image} alt=${e.name} loading="lazy" />${(n = r.badges) != null && n.length ? l`<span class="badges">${r.badges}</span>` : ""}</a>
-      <div class="pb"><a class="pn" href=${e.url} @click=${() => j(e)}>${e.name}</a>
+      <a class="ph" href=${e.url} @click=${() => D(e)}><img src=${e.image} alt=${e.name} loading="lazy" />${(n = r.badges) != null && n.length ? l`<span class="badges">${r.badges}</span>` : ""}</a>
+      <div class="pb"><a class="pn" href=${e.url} @click=${() => D(e)}>${e.name}</a>
         <div class="pr"><b>${N(e.price)}</b>${e.regular > e.price ? l`<s>${N(e.regular)}</s>` : ""}</div>
         ${r.rating !== !1 && e.rating > 0 ? l`<div class="rt">★ ${e.rating.toFixed(1)}${e.ratingCount ? l` <small>(${e.ratingCount})</small>` : ""}</div>` : ""}
         ${r.extra ?? ""}
@@ -282,7 +280,7 @@ const ht = { narrow: "960px", normal: "1240px", wide: "1440px", full: "100%" }, 
       </div></article>`;
   }
   async add(e, r = 1, n) {
-    j(e, 3), await J(e.id, r, n) ? U(g("تمت الإضافة للسلة", "Added to cart")) : location.href = e.url;
+    D(e, 3), await J(e.id, r, n) ? U(g("تمت الإضافة للسلة", "Added to cart")) : location.href = e.url;
   }
 };
 G.base = P`
@@ -301,6 +299,8 @@ G.base = P`
   .th-glass .pc, .th-glass .panel { backdrop-filter: blur(14px); }
   .th-accent { --BG: var(--bgc, linear-gradient(135deg, var(--A), var(--A2))); --FG: var(--fgc, #fff); --CARD: var(--cardc, rgba(255,255,255,.12)); }
   .th-dark, .th-midnight, .th-accent { --LINE: rgba(255,255,255,.14); }
+  /* On dark themes a dark store colour disappears; lift it so icons, prices and buttons stay readable. */
+  .th-dark, .th-midnight { --A: color-mix(in srgb, var(--a, var(--color-primary, #b88a44)) 62%, #fff); } .th-dark .btn:not(.ghost), .th-midnight .btn:not(.ghost) { color: #111; } .th-dark .bdg:not(.alt):not(.ok):not(.warn):not(.soft), .th-midnight .bdg:not(.alt):not(.ok):not(.warn):not(.soft) { color: #111; }
   .pt-dots { background-image: radial-gradient(color-mix(in srgb, currentColor 12%, transparent) 1px, transparent 1.4px), var(--BG); background-size: 18px 18px, auto; }
   .pt-grid { background-image: linear-gradient(var(--LINE) 1px, transparent 1px), linear-gradient(90deg, var(--LINE) 1px, transparent 1px), var(--BG); background-size: 36px 36px, 36px 36px, auto; }
   .pt-arabesque { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 4l7 17 17 7-17 7-7 17-7-17-17-7 17-7z' fill='none' stroke='%23999' stroke-opacity='.18'/%3E%3C/svg%3E"), var(--BG); }
@@ -373,11 +373,11 @@ const I = class I extends _ {
   }
   async load() {
     const e = ++this.seq, r = this.c;
-    let n = Z(r.needs).map((s) => ({ label: f(s.label), emoji: f(s.emoji, "✨"), desc: f(s.desc), tip: f(s.tip), prods: Y(s.products), cat: "" })).filter((s) => s.label), a = n.length ? await H([...new Set(n.flatMap((s) => s.prods))]) : [], o = !1;
-    n.length || (o = !0, a = (await rt(r.products, w(r.auto_source, "best_selling"), 24)).items, n = [...new Set(a.map((s) => s.category).filter(Boolean))].slice(0, 8).map((s) => ({ label: s, emoji: "✨", desc: "", tip: "", prods: [], cat: s }))), e === this.seq && (this.needs = n, this.pool = a.filter((s) => s.available || !b(r.hide_oos, !0)), this.auto = o, this.on = b(r.preselect_first, !1) && n.length ? [0] : []);
+    let n = Z(r.needs).map((s) => ({ label: b(s.label), emoji: b(s.emoji, "✨"), desc: b(s.desc), tip: b(s.tip), prods: Y(s.products), cat: "" })).filter((s) => s.label), a = n.length ? await H([...new Set(n.flatMap((s) => s.prods))]) : [], o = !1;
+    n.length || (o = !0, a = (await rt(r.products, w(r.auto_source, "best_selling"), 24)).items, n = [...new Set(a.map((s) => s.category).filter(Boolean))].slice(0, 8).map((s) => ({ label: s, emoji: "✨", desc: "", tip: "", prods: [], cat: s }))), e === this.seq && (this.needs = n, this.pool = a.filter((s) => s.available || !h(r.hide_oos, !0)), this.auto = o, this.on = h(r.preselect_first, !1) && n.length ? [0] : []);
   }
   render() {
-    const e = this.c, r = this.needs, n = (i) => this.on.filter((c) => r[c].cat ? i.category === r[c].cat : r[c].prods.includes(i.id)), a = this.pool.map((i) => ({ p: i, cv: n(i) })).filter((i) => i.cv.length).sort((i, c) => c.cv.length - i.cv.length || c.p.rating - i.p.rating), o = h(e.per_need, 2), s = [], d = /* @__PURE__ */ new Map();
+    const e = this.c, r = this.needs, n = (i) => this.on.filter((c) => r[c].cat ? i.category === r[c].cat : r[c].prods.includes(i.id)), a = this.pool.map((i) => ({ p: i, cv: n(i) })).filter((i) => i.cv.length).sort((i, c) => c.cv.length - i.cv.length || c.p.rating - i.p.rating), o = f(e.per_need, 2), s = [], d = /* @__PURE__ */ new Map();
     for (const i of a)
       i.cv.some((c) => (d.get(c) ?? 0) < o) && (s.push(i), i.cv.forEach((c) => d.set(c, (d.get(c) ?? 0) + 1)));
     const u = s.filter((i) => !this.skip.includes(i.p.id)), p = u.reduce((i, c) => i + c.p.price, 0), x = async () => {
@@ -391,10 +391,10 @@ const I = class I extends _ {
       }}><span class="e">${i.emoji}</span><b>${i.label}</b>${i.desc ? l`<small>${i.desc}</small>` : ""}</button>`)}</div>
       ${this.on.length ? l`<div class="steps">${s.map((i) => l`<div class="st ${this.skip.includes(i.p.id) ? "off" : ""}">
           <img src=${i.p.image} alt="" loading="lazy" /><div><a href=${i.p.url}>${i.p.name}</a> · <b style="color:var(--A)">${N(i.p.price)}</b>
-          ${b(e.show_covers, !0) ? l`<div class="covers">${i.cv.map((c) => l`<span>${r[c].emoji} ${r[c].label}</span>`)}${i.cv.length > 1 ? l`<span>⭐ ${g(`يغطي ${i.cv.length} احتياجات`, `covers ${i.cv.length} needs`)}</span>` : ""}</div>` : ""}
-          ${b(e.show_tips, !0) && r[i.cv[0]].tip ? l`<div class="tip">💡 ${r[i.cv[0]].tip}</div>` : ""}</div>
+          ${h(e.show_covers, !0) ? l`<div class="covers">${i.cv.map((c) => l`<span>${r[c].emoji} ${r[c].label}</span>`)}${i.cv.length > 1 ? l`<span>⭐ ${g(`يغطي ${i.cv.length} احتياجات`, `covers ${i.cv.length} needs`)}</span>` : ""}</div>` : ""}
+          ${h(e.show_tips, !0) && r[i.cv[0]].tip ? l`<div class="tip">💡 ${r[i.cv[0]].tip}</div>` : ""}</div>
           <button class="chip x" @click=${() => this.skip = this.skip.includes(i.p.id) ? this.skip.filter((c) => c !== i.p.id) : [...this.skip, i.p.id]}>${this.skip.includes(i.p.id) ? g("أرجعه", "Restore") : g("عندي", "I have it")}</button></div>`)}</div>
-        <div class="tot panel"><div>${g("مجموع خطتك", "Plan total")} · ${u.length} ${g("منتج", "items")}<br /><b>${N(p)}</b></div><button class="btn" ?disabled=${!u.length} @click=${x}>${f(e.button, g("أضف الخطة كاملة للسلة", "Add the whole plan"))}</button></div>` : l`<p class="muted center">${f(e.empty_text, g("اختر احتياجاتك وتطلع لك خطة متكاملة من منتجاتنا 👆", "Pick your needs to get a complete plan 👆"))}</p>`}`,
+        <div class="tot panel"><div>${g("مجموع خطتك", "Plan total")} · ${u.length} ${g("منتج", "items")}<br /><b>${N(p)}</b></div><button class="btn" ?disabled=${!u.length} @click=${x}>${b(e.button, g("أضف الخطة كاملة للسلة", "Add the whole plan"))}</button></div>` : l`<p class="muted center">${b(e.empty_text, g("اختر احتياجاتك وتطلع لك خطة متكاملة من منتجاتنا 👆", "Pick your needs to get a complete plan 👆"))}</p>`}`,
       { eyebrow: g("خطتك", "Your plan"), title: g("وش تحتاج؟ نرتّبها لك خطوة بخطوة", "What do you need? We plan it step by step") }
     );
   }
